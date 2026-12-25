@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*credentials*
+*credential*
+client_secret*.json
+*.pem
+*.key
+
+# Backups and n8n data
+backups/
+backup/
+*.bak
+*.backup
+*.sqlite
+*.sqlite-*
+.n8n/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
