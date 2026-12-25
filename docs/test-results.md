@@ -43,5 +43,6 @@ For test 12 the workflow was pointed at a model that does not exist, so the fail
 - Leads are processed one at a time, so a visitor may wait for the thank-you page when several people submit together. In one test this took over 15 seconds. The lead was still saved.
 - Test 11 got a low score, but the keyword check did not flag it for review. Disguised injection attempts are resisted by the AI rules and not always flagged.
 - For lead 5 (not spam) the AI wrote "No reply recommended." instead of a draft. A person should check cold leads.
+- The AI's score does not always match its own reasoning. In an extra check outside the 12 test leads, one lead got 74 (Hot), but the points the AI listed added up to 67 (Warm). A person should confirm leads near a cut-off.
 - AI scores can change slightly between runs. This was one run of 12 leads, not a measure of accuracy.
 - If Google Sheets and Slack both fail, the lead exists only in n8n's execution history, which n8n deletes after 14 days by default.
