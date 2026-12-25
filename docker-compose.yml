@@ -13,6 +13,8 @@ services:
       - GENERIC_TIMEZONE=Asia/Karachi
       - TZ=Asia/Karachi
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      # Process one lead at a time, so two messages from the same email cannot create two rows.
+      - N8N_CONCURRENCY_PRODUCTION_LIMIT=1
     volumes:
       # Accounts, workflows and encrypted credentials live here and survive restarts.
       - n8n_data:/home/node/.n8n
