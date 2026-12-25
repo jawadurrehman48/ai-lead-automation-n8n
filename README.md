@@ -2,7 +2,7 @@
 
 > Portfolio demo project. All leads are fictional.
 
-**Status:** Phase 3 (form, validation, AI scoring and AI checks work). Google Sheets and Slack are not connected yet.
+**Status:** Phase 4 (Google Sheets, Slack alerts and backup path work). Formal testing is next.
 
 ## What it will do
 
