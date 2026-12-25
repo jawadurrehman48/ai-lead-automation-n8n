@@ -2,7 +2,7 @@
 
 > Portfolio demo project. All leads are fictional.
 
-**Status:** Phase 1 (setup). The lead workflow is not built yet.
+**Status:** Phase 3 (form, validation, AI scoring and AI checks work). Google Sheets and Slack are not connected yet.
 
 ## What it will do
 
