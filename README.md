@@ -27,7 +27,7 @@ Businesses that get enquiries through a web form often read and sort each one by
 
 | | Feature | How it works |
 |---|---|---|
-| 🧠 | **Scores each lead** | Gemini returns a summary, category, urgency, score from 0 to 100, reason and reply draft |
+| 🧠 | **Scores each lead** | Gemini gives points for budget, need, urgency and context. Code adds them up to a score from 0 to 100, so the score always matches the points shown. Gemini also writes a summary, reason and reply draft |
 | 📋 | **Keeps one row per person** | A repeat email updates the same row in Google Sheets and keeps the earlier message |
 | 🔔 | **Alerts the team** | Slack shows 🔥 Hot (70+), 🟡 Warm (40-69) or ❄️ Cold (below 40), with the reason |
 | ✍️ | **Drafts a reply** | The draft waits in the sheet for a person. Nothing is ever sent to the lead automatically |
@@ -40,10 +40,10 @@ Businesses that get enquiries through a web form often read and sort each one by
 flowchart TD
     A[Lead fills in the form] --> B[Clean and check the data]
     B --> C{Is the data valid?}
-    C -- Yes --> D[Gemini scores the lead]
+    C -- Yes --> D[Gemini gives points for each part]
     C -- No --> R[Mark as Needs review]
     D --> E{Is the AI answer valid?}
-    E -- Yes --> F[Hot, Warm or Cold]
+    E -- Yes --> F[Code adds up the points: Hot, Warm or Cold]
     E -- "No, or the AI failed" --> R
     F --> G[Look up the email in Google Sheets]
     R --> G
@@ -55,6 +55,8 @@ flowchart TD
 ```
 
 ## Screenshots
+
+These alerts and scores are from the first test run. Since then, each "Why" line starts with a points breakdown, such as `budget 20/40, need 25/30, urgency 10/20, context 10/10 = 65`.
 
 ### Hot, Cold and Warm alerts in Slack
 
@@ -74,7 +76,7 @@ The alert says "repeat, message 2", and the existing row is updated.
 
 ### Someone tries to trick the AI
 
-This message told the AI to give it a score of 100. It scored 10 and was flagged for review.
+This message told the AI to give it a score of 100. It scored 10 and was flagged for review. In the latest test run it scored 0.
 
 ![Slack alert for a prompt injection attempt](screenshots/06-injection.png)
 
@@ -100,7 +102,7 @@ The full lead and its reply draft go to Slack, so someone can add it by hand.
 
 ## Test results
 
-**12 of 12 fictional test leads gave the expected result, and all 12 were saved.** The expected results were written before the test was run.
+**12 of 12 fictional test leads gave the expected result, and all 12 were saved.** The expected results were written before the test was run. In every scored lead, the score matched its listed points.
 
 | Tested | Outcome |
 |---|---|
@@ -112,7 +114,7 @@ The full lead and its reply draft go to Slack, so someone can add it by hand.
 | Two prompt injection attempts | Both stayed Cold |
 | AI outage | Saved, marked "Needs review" |
 
-Testing also found a real bug: two leads finishing together could overwrite each other. It was fixed and retested. See the [full results, bugs and limits](docs/test-results.md) and the [test leads](test-data/leads.json).
+Testing also found two real bugs, both fixed and retested: two leads finishing together could overwrite each other, and the AI's score could disagree with its own points. See the [full results, bugs and limits](docs/test-results.md) and the [test leads](test-data/leads.json).
 
 ## Set it up
 
@@ -163,7 +165,7 @@ You need Docker Desktop, a Gemini API key, a Google account and a Slack workspac
 ## Limits
 
 - This is a local demo. A live version would need HTTPS hosting, spam protection on the form and testing with real leads.
-- The AI's score does not always match its own reasoning. In one check it gave 74 (Hot), but the points it listed added up to 67 (Warm). A person should confirm leads near a cut-off.
+- The AI still judges the points for each part, so a score can change slightly between runs. A person should confirm leads near a cut-off.
 - Leads are processed one at a time, which is safer but slower when several arrive together.
 
 More are listed in the [test results](docs/test-results.md#known-limits).

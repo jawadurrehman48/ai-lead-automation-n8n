@@ -4,10 +4,10 @@
 flowchart TD
     A[Lead fills in the form] --> B[Clean and check the data]
     B --> C{Is the data valid?}
-    C -- Yes --> D[Gemini scores the lead]
+    C -- Yes --> D[Gemini gives points for each part]
     C -- No --> R[Mark as Needs review]
     D --> E{Is the AI answer valid?}
-    E -- Yes --> F[Hot, Warm or Cold]
+    E -- Yes --> F[Code adds up the points: Hot, Warm or Cold]
     E -- "No, or the AI failed" --> R
     F --> G[Look up the email in Google Sheets]
     R --> G
