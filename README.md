@@ -14,8 +14,6 @@
 
 </div>
 
-> [!NOTE]
-> **This is a demo project.** All leads are fictional. It is not client work.
 
 ![The full workflow in n8n](screenshots/01-workflow.png)
 
